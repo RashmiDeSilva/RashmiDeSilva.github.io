@@ -55,7 +55,14 @@ if ('IntersectionObserver' in window) {
       navLinks.forEach((link) => link.classList.toggle('is-active', link.getAttribute('href') === '#' + id));
     });
   }, { rootMargin: '-35% 0px -55% 0px' });
-  document.querySelectorAll('main section[id]').forEach((section) => sectionObserver.observe(section));
+  const animatedSectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => entry.target.classList.toggle('animations-paused', !entry.isIntersecting));
+  }, { rootMargin: '220px 0px' });
+  document.querySelectorAll('main section[id]').forEach((section) => {
+    sectionObserver.observe(section);
+    section.classList.add('animations-paused');
+    animatedSectionObserver.observe(section);
+  });
 } else {
   document.querySelectorAll('.reveal').forEach((item) => item.classList.add('is-visible'));
 }
